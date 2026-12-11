@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tech-pulse"
+version = "0.1.0"
+description = "Aggregate top tech headlines (Hacker News, Lobsters, Slashdot) into a JSON/Markdown digest."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["requests>=2.31", "beautifulsoup4>=4.12"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+tech-pulse = "tech_pulse.cli:main"
+
+[tool.setuptools]
+packages = ["tech_pulse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: tests that make real HTTP requests to news sites"]
